@@ -1,4 +1,4 @@
-# Slop-the-slop
+# 🚨 Slop-the-slop
 
 **Detect AI-generated code in GitHub repositories and Reddit posts with harsh, uncompromising standards**
 

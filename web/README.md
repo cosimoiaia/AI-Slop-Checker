@@ -1,4 +1,4 @@
-# AI Slop Checker - Web Interface
+# 🚨 AI Slop Checker - Web Interface
 
 A clean, responsive web interface for the AI content detection tool that analyzes Reddit posts and GitHub repositories.
 
