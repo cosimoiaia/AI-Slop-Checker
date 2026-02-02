@@ -1,10 +1,10 @@
 # 🚨 Slop-the-slop
 
-**Detect AI-generated code in GitHub repositories and Reddit posts with harsh, uncompromising standards**
+**Detect AI-generated code in GitHub repositories and Reddit posts with harsh, uncompromising standards. WARNING: It is AI Slop by itself. "I used the slop to destroy the slop".**
 
 ## 🎯 Purpose
 
-Slop-the-slop analyzes GitHub repositories **and Reddit posts** to determine if the content is AI-generated, provides probability scores, and delivers brutally honest reviews based on exceptionally high standards.
+Slop-the-slop analyzes GitHub repositories **and Reddit posts** to determine if the content is AI-generated, provides probability scores, and delivers brutally honest reviews based on exceptionally high standards. 
 
 ## 🚀 Features
 
