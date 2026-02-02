@@ -21,7 +21,7 @@ from src.reddit_client import RedditClient
 from src.llm_client import LLMAPIClient
 from src.code_analyzer import CodeAnalyzer
 from src.detector import AIDetector
-from src.reviewer import Reviewer
+from src.reviewer import HarshReviewer
 
 # Configure logging
 logging.basicConfig(
@@ -53,7 +53,7 @@ def initialize_analyzer():
         reddit_client = RedditClient(config)
         llm_client = LLMAPIClient(config)
         code_analyzer = CodeAnalyzer(config)
-        reviewer = Reviewer(config)
+        reviewer = HarshReviewer(config)
         detector = AIDetector(config, llm_client, reviewer)
         
         # Initialize Reddit analyzer
@@ -180,7 +180,7 @@ def analyze_url():
                     
                     # Run AI detection
                     llm_client = LLMAPIClient(config)
-                    reviewer = Reviewer(config)
+                    reviewer = HarshReviewer(config)
                     detector = AIDetector(config, llm_client, reviewer)
                     full_analysis = detector.detect_ai_in_repository(repo_analysis)
                     
