@@ -1,6 +1,8 @@
 # 🚨 Slop-the-slop
 
-**Detect AI-generated code in GitHub repositories and Reddit posts with harsh, uncompromising standards. WARNING: It is AI Slop by itself. "I used the slop to destroy the slop".**
+**Detect AI-generated code in GitHub repositories and Reddit posts with harsh, uncompromising standards.**
+
+**WARNING: It is AI Slop by itself. "I used the slop to destroy the slop".**
 
 ## 🎯 Purpose
 
