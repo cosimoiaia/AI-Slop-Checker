@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Slop Checker - Content Detection Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">🤖 AI Slop Checker</h1>
+                <p class="app-subtitle">Detect AI-generated content in Reddit posts and GitHub repositories</p>
+            </div>
+            <button id="config-toggle" class="config-toggle-btn" aria-label="Open configuration">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Configuration Panel -->
+        <div id="config-panel" class="config-panel hidden">
+            <div class="config-header">
+                <h2>⚙️ Configuration</h2>
+                <button id="config-close" class="close-btn" aria-label="Close configuration">×</button>
+            </div>
+            <form id="config-form" class="config-form">
+                <div class="form-group">
+                    <label for="api-base-url">LLM API Base URL</label>
+                    <input type="url" id="api-base-url" name="api-base-url" placeholder="http://localhost:8000/v1" required>
+                    <small class="form-hint">The base URL for your LLM API endpoint</small>
+                </div>
+                <div class="form-group">
+                    <label for="api-key">API Key (Optional)</label>
+                    <input type="password" id="api-key" name="api-key" placeholder="Enter API key if required">
+                    <small class="form-hint">Leave empty for local LLM servers</small>
+                </div>
+                <div class="form-group">
+                    <label for="model-id">Model Identifier</label>
+                    <input type="text" id="model-id" name="model-id" placeholder="devstral-small" required>
+                    <small class="form-hint">The model to use for AI detection</small>
+                </div>
+                <div class="form-group">
+                    <label for="detection-threshold">AI Detection Threshold</label>
+                    <input type="number" id="detection-threshold" name="detection-threshold" min="0" max="1" step="0.1" value="0.7" required>
+                    <small class="form-hint">Probability threshold (0.0 - 1.0) for AI detection</small>
+                </div>
+                <div class="form-group">
+                    <label for="custom-prompt">Custom Analysis Prompt (Optional)</label>
+                    <textarea id="custom-prompt" name="custom-prompt" rows="4" placeholder="Enter custom prompt for AI analysis..."></textarea>
+                    <small class="form-hint">Override the default analysis prompt</small>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Configuration</button>
+                    <button type="button" id="config-reset" class="btn btn-secondary">Reset to Defaults</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-tabs">
+                    <button class="tab-btn active" data-tab="url">URL Analysis</button>
+                    <button class="tab-btn" data-tab="subreddit">Subreddit Analysis</button>
+                </div>
+
+                <!-- URL Input Tab -->
+                <div id="url-tab" class="tab-content active">
+                    <form id="url-form" class="analysis-form">
+                        <div class="form-group">
+                            <label for="url-input">Enter URL to Analyze</label>
+                            <input type="url" id="url-input" name="url" placeholder="https://reddit.com/r/... or https://github.com/..." required>
+                            <small class="form-hint">Supports Reddit post URLs and GitHub repository URLs</small>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-large" id="analyze-url-btn">
+                            <span class="btn-text">Analyze URL</span>
+                            <span class="btn-loader hidden"></span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Subreddit Input Tab -->
+                <div id="subreddit-tab" class="tab-content">
+                    <form id="subreddit-form" class="analysis-form">
+                        <div class="form-group">
+                            <label for="subreddit-input">Subreddit Name</label>
+                            <input type="text" id="subreddit-input" name="subreddit" placeholder="e.g., programming, learnpython" required>
+                            <small class="form-hint">Analyze recent posts from a subreddit</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="post-limit">Number of Posts</label>
+                            <input type="number" id="post-limit" name="post-limit" min="1" max="100" value="10">
+                            <small class="form-hint">Maximum number of posts to analyze (1-100)</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="time-filter">Time Filter</label>
+                            <select id="time-filter" name="time-filter">
+                                <option value="hour">Last Hour</option>
+                                <option value="day">Last 24 Hours</option>
+                                <option value="week" selected>Last Week</option>
+                                <option value="month">Last Month</option>
+                                <option value="year">Last Year</option>
+                                <option value="all">All Time</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-large" id="analyze-subreddit-btn">
+                            <span class="btn-text">Analyze Subreddit</span>
+                            <span class="btn-loader hidden"></span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Status Messages -->
+            <div id="status-container" class="status-container hidden">
+                <div id="status-message" class="status-message"></div>
+            </div>
+
+            <!-- Results Section -->
+            <section id="results-section" class="results-section hidden">
+                <div class="results-header">
+                    <h2>Analysis Results</h2>
+                    <button id="clear-results" class="btn btn-secondary btn-small">Clear Results</button>
+                </div>
+                <div id="results-content" class="results-content"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <span class="status-indicator" id="connection-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Checking connection...</span>
+                </span>
+                <span class="footer-info">AI Slop Checker v1.0</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
